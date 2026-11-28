@@ -224,7 +224,7 @@ def main() -> None:
     )
     with st.expander("Meaning, limitations and input policy"):
         st.write(
-            "Dropout = 1; Graduate or Enrolled = 0 at the recorded horizon. Enrolled does not mean eventual graduation. Transfer to other cohorts or institutions is unvalidated. Historical full-sample EDA indirectly explored the reserved test cohort; no test performance is reported here."
+            "Dropout = 1; Graduate or Enrolled = 0 at the end of the normal course duration (an Enrolled student may still drop out later). The model was trained on 2008/09–2018/19 entrants of one institution; other cohorts or institutions may differ."
         )
         st.write(
             "This model does not estimate tutoring/advising effects. Changing a form field does not establish causality. A review list is not a list of students guaranteed to benefit from support. Do not use this academic prototype for automatic decisions."

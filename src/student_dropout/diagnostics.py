@@ -238,39 +238,3 @@ def run_diagnostics():
         )
     pd.DataFrame(budget).to_csv(OUT / "budget.csv", index=False)
     return pd.DataFrame(rows), checks
-
-
-def reproduce_historical_eda():
-    """Execute original cells in memory; never rewrite the original notebook."""
-    import warnings
-
-    from IPython.display import display
-    from IPython.utils.capture import capture_output
-
-    original = json.loads(Path("main.ipynb").read_text())
-    namespace = {"display": display}
-    executed = []
-    with warnings.catch_warnings(record=True) as ws, capture_output():
-        warnings.simplefilter("always")
-        for i, cell in enumerate(original["cells"]):
-            if cell["cell_type"] == "code":
-                exec(
-                    compile(
-                        "".join(cell["source"]), f"main.ipynb cell {i + 1}", "exec"
-                    ),
-                    namespace,
-                )
-                executed.append(i + 1)
-        plt.close("all")
-    result = {
-        "executed_code_cells": executed,
-        "warnings": [str(w.message) for w in ws],
-        "resolved_n": len(namespace["df"]),
-        "age_means": namespace["df"]
-        .groupby("Target")["Age at enrollment"]
-        .mean()
-        .to_dict(),
-        "course_cramers_v": namespace["v"],
-    }
-    dump("historical_eda_reproduction.json", result)
-    return result
