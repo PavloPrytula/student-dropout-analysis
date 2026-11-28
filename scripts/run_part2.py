@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from student_dropout.data import OUT
 from student_dropout.decision import run_decision
-from student_dropout.diagnostics import reproduce_historical_eda, run_diagnostics
+from student_dropout.diagnostics import run_diagnostics
 from student_dropout.inference import run_inference
 from student_dropout.review_diagnostics import run_review_diagnostics
 from student_dropout.training import run
@@ -37,7 +37,6 @@ def main():
     run()
     run_inference()
     run_diagnostics()
-    reproduce_historical_eda()
     run_decision()
     run_review_diagnostics()
     print("Full research reproduction finished in outputs/part2 and models/.")
