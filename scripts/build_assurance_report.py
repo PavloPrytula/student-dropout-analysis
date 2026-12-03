@@ -595,7 +595,7 @@ def build(r):
             f"and by more than 10 pp for {pct(md['share_diff_over_10pp'], 0)} of students; "
             f"{pct(md['top10_overlap_with_P4']['P2'], 0)} of P4's top-10% list is also P2's and "
             f"{pct(md['top10_in_all_four'], 0)} is shared by all four models. The model choice changes who is "
-            "reviewed, not how many dropouts are found. The assumptions I am least sure about would matter more: "
+            "reviewed, not how many dropouts are found. The least certain assumptions would matter more: "
             "that Enrolled at course end is not a dropout, and that 2008/09-2018/19 entrants resemble future ones."
         )
     )
