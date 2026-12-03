@@ -1,0 +1,49 @@
+{
+  "frozen_on": "2026-12-03",
+  "source_commit": "376c6c7 (branch cleanup)",
+  "how_produced": "python scripts/run_part2.py --retrain in a fresh clone; training rows only (assets/results/split.json 'train').",
+  "reproduction_check": "Fresh retrain on 2026-12-03 (6 min 22 s): all 15 files in assets/results/ byte-identical; models/P4.joblib byte-identical to the serving model (manifest sha256).",
+  "data_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "split_sha256": "462a9bd9c4efec7f183a8ca02a6430e27be8b63224e55dbe3117b76d628a5687",
+  "test_rows": 885,
+  "models": {
+    "B0": {
+      "file": "models/B0.joblib",
+      "sha256": "ae6aeaebbd231c76c02518356b532771d0b0678629d7b4d410d7f5f0318fcf38",
+      "role": "naive benchmark"
+    },
+    "P1": {
+      "file": "models/P1.joblib",
+      "sha256": "86ff7b7df0e6c9a65d983e43268102340b824506f149ef1516f68220ac8670dd",
+      "role": "secondary challenger"
+    },
+    "P2": {
+      "file": "models/P2.joblib",
+      "sha256": "532c47259724706d6a8b755c6e00d8fc990a9d6b72fd55ad26ea6e56da2eecc9",
+      "role": "primary challenger"
+    },
+    "P3": {
+      "file": "models/P3.joblib",
+      "sha256": "31ddd9c990942ab7b628ebf7f1e8eb1d737c3e134d55b52292546ccd04233208",
+      "role": "secondary challenger"
+    },
+    "P4": {
+      "file": "models/P4.joblib",
+      "sha256": "b5119c011186f3af1a75775c7968ec27abd9a54d93901f8f4e009e91f068811d",
+      "role": "champion"
+    },
+    "P1B": {
+      "file": "models/P1B.joblib",
+      "sha256": "f8e6055f55c816a7e0c53828cdebc84eb11bc52b018de85f6cd040847dde5499",
+      "role": "sensitivity only (not in T05)"
+    }
+  },
+  "versions": {
+    "python": "3.14.2",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  }
+}

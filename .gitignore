@@ -12,6 +12,12 @@ __pycache__/
 outputs/
 models/*.joblib
 !models/P4.joblib
+# Frozen Model Assurance candidates (hashes in assets/assurance/frozen_models.json)
+!models/B0.joblib
+!models/P1.joblib
+!models/P1B.joblib
+!models/P2.joblib
+!models/P3.joblib
 
 # Local working material (not part of the submission)
 study_materials/
