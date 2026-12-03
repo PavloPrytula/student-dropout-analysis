@@ -1,0 +1,8 @@
+case,status,errors,warnings,p4_probability
+valid record (reference),valid,,,0.1822453023263643
+admission grade on the 0-20 scale (14.5),valid,,"Admission grade: outside training range [95, 190]; extrapolation is unvalidated",0.46706466716409156
+admission grade missing,rejected,Admission grade: missing; no imputation is fitted,,
+age 75 (outside training range),valid,,"Age at enrollment: outside training range [17, 70]; extrapolation is unvalidated",0.40826920128044103
+programme code not in the documentation (9999),rejected,Course: undocumented category; record rejected,,
+age typed with decimals (19.5),rejected,Age at enrollment: whole number required,,
+0-20 grade forced into the model (no validation),not validated,,,0.46706466716409156

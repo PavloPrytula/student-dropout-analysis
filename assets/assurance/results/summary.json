@@ -1,0 +1,177 @@
+{
+  "T01": {
+    "skill": 0.1501418554606252,
+    "ci": [
+      0.11326694740377388,
+      0.18907020368056246
+    ]
+  },
+  "T02": {
+    "test_log_loss": 0.5333278633410242,
+    "se": 0.01587107516911424,
+    "z": -0.3878347434925437
+  },
+  "T03": {
+    "intercept": [
+      0.05667500893544945,
+      -0.09632414322279638,
+      0.2096741610936953
+    ],
+    "slope": [
+      1.1725528335374333,
+      0.9713277340692128,
+      1.3737779330056539
+    ]
+  },
+  "T06": {
+    "lift": 2.3017365556978233,
+    "ci": [
+      1.9914232145870838,
+      2.6087235133287763
+    ],
+    "k": 88
+  },
+  "T07": [
+    {
+      "input": "Age at enrollment",
+      "delta": 5,
+      "expected_sign": 1,
+      "right": 0.7740112994350282,
+      "flat": 0.2192090395480226,
+      "wrong": 0.006779661016949152,
+      "mean_change": 0.101653822968432
+    },
+    {
+      "input": "Admission grade",
+      "delta": 10,
+      "expected_sign": -1,
+      "right": 0.6293785310734463,
+      "flat": 0.3649717514124294,
+      "wrong": 0.005649717514124294,
+      "mean_change": -0.017631133648626618
+    }
+  ],
+  "largest_errors": {
+    "share_of_total_loss": 0.19191151703683176,
+    "dropouts_among_top": 0.96,
+    "mean_p4_among_top": 0.1960152093383735,
+    "mix_top_vs_all": {
+      "Gender": {
+        "top": {
+          "female": 0.88,
+          "male": 0.12
+        },
+        "all": {
+          "female": 0.667,
+          "male": 0.333
+        }
+      },
+      "Age band": {
+        "top": {
+          "17-19": 0.78,
+          "20-22": 0.16,
+          "23-29": 0.04,
+          "30+": 0.02
+        },
+        "all": {
+          "17-19": 0.45,
+          "20-22": 0.262,
+          "30+": 0.149,
+          "23-29": 0.139
+        }
+      },
+      "Daytime/evening attendance": {
+        "top": {
+          "daytime": 1.0
+        },
+        "all": {
+          "daytime": 0.901,
+          "evening": 0.099
+        }
+      }
+    }
+  },
+  "model_disagreement": {
+    "mean_abs_diff_P4_P2": 0.0643805898843352,
+    "p90_abs_diff_P4_P2": 0.13598494340469489,
+    "max_abs_diff_P4_P2": 0.3387537914645753,
+    "share_diff_over_10pp": 0.21129943502824858,
+    "top10_overlap_with_P4": {
+      "P1": 0.7272727272727273,
+      "P2": 0.7840909090909091,
+      "P3": 0.8068181818181818
+    },
+    "top10_in_all_four": 0.5909090909090909
+  },
+  "training_ranges": {
+    "Age at enrollment": [
+      17.0,
+      70.0
+    ],
+    "Admission grade": [
+      95.0,
+      190.0
+    ],
+    "Previous qualification (grade)": [
+      95.0,
+      190.0
+    ],
+    "Age at enrollment p1-p99": [
+      18.0,
+      51.0
+    ],
+    "Admission grade p1-p99": [
+      98.9,
+      166.37199999999993
+    ],
+    "Previous qualification (grade) p1-p99": [
+      100.0,
+      170.0
+    ]
+  },
+  "pessimistic_scenario": {
+    "P2": {
+      "mean_risk_baseline": 0.3072870035796837,
+      "mean_risk_scenario": 0.43583505719546806,
+      "expected_dropouts_baseline": 271.94899816802007,
+      "expected_dropouts_scenario": 385.71402561798925,
+      "above_baseline_cutoff_scenario": 178,
+      "capacity_share_needed": 0.20112994350282487
+    },
+    "P4": {
+      "mean_risk_baseline": 0.3104853569180179,
+      "mean_risk_scenario": 0.44181522688530256,
+      "expected_dropouts_baseline": 274.7795408724458,
+      "expected_dropouts_scenario": 391.00647579349277,
+      "above_baseline_cutoff_scenario": 198,
+      "capacity_share_needed": 0.22372881355932203
+    },
+    "students_switched_to_evening": 114
+  },
+  "drift_psi_train_vs_test": {
+    "Age at enrollment": 0.009199285904982715,
+    "Admission grade": 0.0176697848591156,
+    "Previous qualification (grade)": 0.009178241998343648,
+    "P4 score": 0.01770182446394135
+  },
+  "q2_checks": {
+    "Gender: male - female": {
+      "binary_logit_ame": 0.11470440399506636,
+      "lpm_estimate": 0.11809616063302206,
+      "lpm_hc0_se": 0.017954955603898398,
+      "robustness_value": 0.1111824117904831,
+      "robustness_value_alpha_0_05": 0.08133272900005681,
+      "multinomial_contrast": 0.1139343741194243
+    },
+    "Admission grade: 140 - 130": {
+      "binary_logit_ame": -0.025782008688223654,
+      "lpm_estimate": -0.029746978133284953,
+      "lpm_hc0_se": 0.006636552119444114,
+      "robustness_value": 0.07684158912811918,
+      "robustness_value_alpha_0_05": 0.04581400634912438,
+      "multinomial_contrast": -0.0262160690282567
+    }
+  },
+  "test_n": 885,
+  "test_prevalence": 0.32090395480225986
+}
