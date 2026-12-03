@@ -1,0 +1,9 @@
+test,status,value,detail
+T01,green,0.1501418554606252,"skill 0.150, 95% CI 0.113 to 0.189"
+T02,green,-0.3878347434925437,"test 0.5333 vs OOF 0.5395, SE 0.0159, z -0.39"
+T03,green,"[np.float64(0.05667500893544945), np.float64(1.1725528335374333)]","intercept +0.057 (-0.096, +0.210); slope 1.173 (0.971, 1.374)"
+T04,amber,0.07194820453862395,largest |bias| +0.072 in Daytime/evening attendance=evening (test); 0 BH-significant of 23
+T05,green,"[-0.0032566516112804873, -0.00856071577129315, 0.01417004029072355]",P2-P4 -0.0033 (Holm p 0.624); P1-P4 -0.0086 (Holm p 0.397); P3-P4 +0.0142 (Holm p 0.007)
+T06,green,2.3017365556978233,"lift 2.30, 95% CI 1.99 to 2.61, k 88"
+T07,green,0.006779661016949152,"Age at enrollment: wrong 0.7%, flat 21.9%; Admission grade: wrong 0.6%, flat 36.5%"
+T08,green,0.1159656956826276,pooled skill 0.116 on unseen programmes; 2 of 17 programmes at or below B0

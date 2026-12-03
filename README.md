@@ -18,6 +18,22 @@ Q2 and Q4 measure association and selection quality, not causal effects: the dat
 do not record who received tutoring or advising, so the effect of support cannot be
 estimated.
 
+## Model Assurance: the test set, opened once
+
+The candidates, a test plan with eight tests and their green/amber/red thresholds
+(`assets/assurance/TEST_PLAN.md`) were committed and tagged `assure-frozen` before
+the 885 reserved students were scored once on 2026-12-03.
+
+| Test | Result |
+|---|---|
+| P4 better than the naive benchmark? | Yes: log loss 0.533 vs 0.628, skill 15.0% (95% CI 11.3–18.9%) |
+| Cross-validation number honest? | Yes: test 0.533 vs nested CV 0.540 |
+| Better than random review at 10%? | 65 dropouts among 88 reviewed vs 28.2 expected at random (lift 2.30) |
+| P4 better than the other models? | Not shown: P1 (0.525) and P2 (0.530) are numerically better, P3 worse; the test cannot separate P1, P2 and P4 |
+| Weak spots | Evening and 23–29-year-old students under-predicted by about 7 pp (amber, not significant); 0–20-scale admission grades are accepted with a warning only |
+
+Decision by the pre-registered rule: 7 green, 1 amber, 0 red; P4 stays champion.
+
 ## Where to read
 
 | Notebook | Content |
@@ -37,19 +53,21 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 
 python scripts/check_notebooks.py                    # run all four notebooks (under 10 seconds)
-python -m unittest discover -s tests -v              # 16 tests
+python -m unittest discover -s tests -v              # 24 tests
+python scripts/run_assurance.py --verify             # recompute the test results (about 10 s)
+python scripts/build_assurance_report.py             # figures and reports/model_assurance.pdf
 python -m streamlit run app.py --server.address 127.0.0.1   # the app, http://127.0.0.1:8501
 ```
 
 The notebooks read saved results from `assets/results/`. To recompute everything
 from the raw data (about 6.5 minutes), use a separate copy of the repository, move
-`models/P4.joblib` out of it, and run:
+the `models/*.joblib` files out of it, and run:
 
 ```sh
 python scripts/run_part2.py --retrain     # writes outputs/part2/ and models/
 ```
 
-This was done on 2026-11-28 in a fresh clone: every file in `assets/results/` and
+This was done on 2026-11-28 and again on 2026-12-03 in fresh clones: every file in `assets/results/` and
 the model `models/P4.joblib` were reproduced exactly (maximum difference 0).
 
 ## Where each reported number comes from
@@ -66,6 +84,11 @@ the model `models/P4.joblib` were reproduced exactly (maximum difference 0).
 | P2 vs P4 lists and subgroups | `assets/results/review_*.csv`, `review_*.png` | `review_diagnostics.py` |
 | App example 12.7%; parity on 20 synthetic students (1e-12) | `assets/parity_expected.json`, `examples/` | `production.py`, `tests/test_production.py` |
 | Model file check (SHA-256) | `assets/model_manifest.json` | `production.py` |
+| Frozen candidates and their hashes | `assets/assurance/frozen_models.json`, `models/*.joblib` | `scripts/run_part2.py --retrain` |
+| Test plan and thresholds (written before opening) | `assets/assurance/TEST_PLAN.md`, `test_plan.json` | — |
+| Test register, candidates on the test set, segments, calibration | `assets/assurance/results/*.csv`, `summary.json` | `src/student_dropout/assurance.py` |
+| Training out-of-fold predictions (noise estimates, programme bias) | `assets/results/oof.csv` | `training.py` |
+| Report figures | `assets/assurance/figures/*.png` | `scripts/build_assurance_report.py` |
 
 ## Tests
 
@@ -74,7 +97,11 @@ model, only enrolment-time inputs, rejection of invalid values, warnings for uns
 categories, deterministic review lists and exports, and the Streamlit form.
 `tests/test_methodology.py` (4 tests) checks the gradients of the logistic
 objectives, that the test rows never enter the training folds, the random-selection
-reference and the input schema. GitHub Actions runs linting and all tests on every
+reference and the input schema. `tests/test_assurance.py` (4 tests) checks that the
+frozen models, data and split match their recorded hashes and that the plan covers
+every candidate; `tests/test_assurance_stats.py` (4 tests) checks Holm, Benjamini–
+Hochberg, the review-list tie-break and the Wilson interval against independent
+references. GitHub Actions runs linting and all tests on every
 push (`.github/workflows/ci.yml`).
 
 ## Design choices and limits
@@ -87,20 +114,23 @@ push (`.github/workflows/ci.yml`).
 - **Validation.** All tuning uses the training data only (nested cross-validation).
   The data have no dates, so later cohorts cannot be held out. The exploration in
   `main.ipynb` used the full sample before the split was frozen.
-- **Test set.** The 885 reserved students are evaluated once, in the Model
-  Assurance part.
+- **Test set.** The 885 reserved students were evaluated once, in the Model
+  Assurance part (`scripts/run_assurance.py --open` refuses a second opening).
 
 ## Repository layout
 
 ```
 main.ipynb, part1–3_*.ipynb   analysis notebooks
 app.py                        Streamlit review app
-src/student_dropout/          data, preprocessing, models, training, Q2, Q4, app logic
-scripts/                      run_part2.py (full retraining), check_notebooks.py
+src/student_dropout/          data, preprocessing, models, training, Q2, Q4, app logic,
+                              assurance (test-set evaluation)
+scripts/                      run_part2.py (full retraining), run_assurance.py (test
+                              set), build_assurance_report.py, check_notebooks.py
 tests/                        unit tests run by GitHub Actions
 assets/results/               saved results shown in part2_training.ipynb
-assets/                       category labels, model manifest, parity fixture
-models/P4.joblib              trained model used by the app
+assets/                       category labels, model manifest, parity fixture;
+                              assurance/ test plan, frozen hashes, results, figures
+models/                       P4.joblib (used by the app) and the frozen B0, P1, P1B, P2, P3
 data/                         raw data and its source (data/README.md)
 examples/                     input template and 20 invented students
 ```
