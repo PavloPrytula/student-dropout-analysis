@@ -247,7 +247,12 @@ def build(r):
     t = PLAN["tests"]
 
     body = ParagraphStyle(
-        "b", fontName="Helvetica", fontSize=8.3, leading=10.2, spaceAfter=3.4
+        "b",
+        fontName="Helvetica",
+        fontSize=8.3,
+        leading=10.2,
+        spaceAfter=3.4,
+        allowWidows=0,  # no single last line of a paragraph alone at the top of a page
     )
     small = ParagraphStyle(
         "s",
@@ -464,6 +469,8 @@ def build(r):
         )
     )
 
+    # Table 2 and its reading are inserted here, at the end of Part I's results
+    register_at = len(st)
     q2 = s["q2_checks"]
     g, a = q2["Gender: male - female"], q2["Admission grade: 140 - 130"]
     top20 = cand.loc["P4", "identified_20"] / ks[2]
@@ -563,10 +570,10 @@ def build(r):
         f"amber, {n_status.get('red', 0)} red); amber T04 goes to monitoring in Operate.",
         cap,
     )
-    st.append(KeepTogether([register_table, register_caption]))
+    register_block = [KeepTogether([register_table, register_caption])]
     found10 = cand.loc["P4", "identified_10"]
     random10 = ks[1] * prev
-    st.append(
+    register_block.append(
         P(
             "<b>Reading T01 and T06.</b> Their green thresholds were fixed before the test was opened, but they "
             "are derived from the sampling noise of the Develop estimate: green means that the test confirms "
@@ -579,6 +586,7 @@ def build(r):
             f"{random10:.0f}, about {found10 - random10:.0f} more."
         )
     )
+    st[register_at:register_at] = register_block
 
     # ---------------- Part II
     st.append(P("Part II. Uncertainty", h2))
@@ -669,8 +677,8 @@ def build(r):
             "of about 145) is accepted with only an 'outside training range' warning and moves the same student "
             f"from {pct(ref)} to {pct(typo)}: the pipeline notices but does not stop it. "
             "<b>Pessimistic scenario.</b> A downturn brings older, working entrants: every test student 5 years "
-            f"older, admission grade 10 points lower, {sc['students_switched_to_evening']} daytime students (15%) "
-            f"switch to evening. P4's mean risk rises from {pct(sc['P4']['mean_risk_baseline'])} to "
+            "older, admission grade 10 points lower, each daytime student switches to evening with probability "
+            f"15% ({sc['students_switched_to_evening']} students). P4's mean risk rises from {pct(sc['P4']['mean_risk_baseline'])} to "
             f"{pct(sc['P4']['mean_risk_scenario'])} ({sc['P4']['expected_dropouts_scenario']:.0f} instead of "
             f"{sc['P4']['expected_dropouts_baseline']:.0f} expected dropouts; P2 "
             f"{pct(sc['P2']['mean_risk_scenario'])}). The list stays at {ks[1]} students, but "
