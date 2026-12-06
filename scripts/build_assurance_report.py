@@ -564,6 +564,21 @@ def build(r):
         cap,
     )
     st.append(KeepTogether([register_table, register_caption]))
+    found10 = cand.loc["P4", "identified_10"]
+    random10 = ks[1] * prev
+    st.append(
+        P(
+            "<b>Reading T01 and T06.</b> Their green thresholds were fixed before the test was opened, but they "
+            "are derived from the sampling noise of the Develop estimate: green means that the test confirms "
+            "Develop, not that the model is worth its cost. The data contain neither the cost of a review nor "
+            "the value of a prevented dropout, so no cost-based threshold could be set. P4 also passes the "
+            "criterion that does not depend on Develop, fixed in the plan as the red boundary: the skill "
+            f"interval ({pct(s['T01']['ci'][0])}-{pct(s['T01']['ci'][1])}) lies above 0 and the lift interval "
+            f"({s['T06']['ci'][0]:.2f}-{s['T06']['ci'][1]:.2f}) above 1. In decision units, P4 finds "
+            f"{found10:.0f} dropouts among {ks[1]} reviewed students, where random review finds "
+            f"{random10:.0f}, about {found10 - random10:.0f} more."
+        )
+    )
 
     # ---------------- Part II
     st.append(P("Part II. Uncertainty", h2))
